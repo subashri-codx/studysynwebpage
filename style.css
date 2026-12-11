@@ -248,3 +248,286 @@ nav {
         padding: 24px;
     }
 }
+
+/* DASHBOARD ENHANCEMENTS */
+
+/* WELCOME SECTION */
+
+.welcome-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 170px;
+}
+
+.welcome-card h2 {
+    font-size: 32px;
+}
+
+.welcome-card > div > p:not(.welcome-label) {
+    color: #68766A;
+}
+
+.current-date {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #78977B;
+}
+
+.welcome-label {
+    font-weight: bold;
+}
+
+
+/* STAT CARD ENHANCEMENTS */
+
+.stat-card {
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(52, 75, 56, 0.08);
+}
+
+.stat-card span {
+    color: #849087;
+    font-size: 11px;
+}
+
+
+/* DASHBOARD GRID */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.card-heading p,
+.daily-progress > p,
+.weekly-card > p {
+    color: #849087;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.view-link {
+    color: #78977B;
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+/* TASK ITEMS */
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #EEF1EC;
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+.task-item input {
+    accent-color: #78977B;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.task-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-info h4 {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.task-info p {
+    color: #849087;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.task-item.done .task-info h4 {
+    text-decoration: line-through;
+    color: #9AA49B;
+}
+
+.task-empty {
+    color: #849087;
+    font-size: 13px;
+    padding: 20px 0;
+}
+
+
+/* DAILY PROGRESS CIRCLE */
+
+.daily-progress {
+    text-align: center;
+}
+
+.daily-progress h3 {
+    text-align: left;
+}
+
+.daily-progress > p {
+    text-align: left;
+}
+
+.progress-circle {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #78977B 0deg,
+        #E8F0E7 0deg
+    );
+    margin: 25px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circle-inner {
+    width: 125px;
+    height: 125px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.circle-inner h2 {
+    font-size: 27px;
+    color: #344B38;
+}
+
+.circle-inner span {
+    color: #849087;
+    font-size: 11px;
+}
+
+.progress-message {
+    text-align: center !important;
+}
+
+
+/* DEADLINES */
+
+.deadline-item {
+    padding: 13px 0;
+    border-bottom: 1px solid #EEF1EC;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+
+.deadline-item:last-child {
+    border-bottom: none;
+}
+
+.deadline-item h4 {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.deadline-item p {
+    font-size: 11px;
+    color: #849087;
+    margin-top: 5px;
+}
+
+.deadline-tag {
+    background: #F5F0E3;
+    color: #9A7940;
+    border-radius: 20px;
+    padding: 6px 9px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+
+/* WEEKLY ACTIVITY */
+
+.weekly-chart {
+    height: 180px;
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    gap: 12px;
+    padding-top: 20px;
+}
+
+.chart-column {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+    gap: 9px;
+}
+
+.chart-bar {
+    width: 65%;
+    min-height: 4px;
+    background: #B8CDB8;
+    border-radius: 6px 6px 0 0;
+}
+
+.chart-bar.today {
+    background: #78977B;
+}
+
+.chart-column span {
+    font-size: 10px;
+    color: #849087;
+}
+
+
+/* RESPONSIVE DASHBOARD */
+
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .welcome-card h2 {
+        font-size: 25px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .weekly-chart {
+        gap: 5px;
+    }
+}
