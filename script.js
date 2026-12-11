@@ -348,8 +348,13 @@ navLinks.forEach(function(link) {
                 item.classList.remove("active");
             });
 
-        document.getElementById(pageName)
-            .classList.add("active");
+       const selectedPage = document.getElementById(pageName);
+
+if (selectedPage) {
+    selectedPage.classList.add("active");
+} else {
+    console.error("Page not found:", pageName);
+}
 
         const matchingNav = document.querySelector(
             `.nav-link[data-page="${pageName}"]`
