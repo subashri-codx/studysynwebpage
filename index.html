@@ -1,1 +1,167 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>StudySyn | Study Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2 class="logo">StudySyn<span>.</span></h2>
+
+            <p class="menu-heading">MENU</p>
+
+            <nav>
+                <a href="#" class="nav-link active"
+                   data-page="dashboard">Dashboard</a>
+
+                <a href="#" class="nav-link"
+                   data-page="tasks">My Tasks</a>
+
+                <a href="#" class="nav-link"
+                   data-page="subjects">Subjects</a>
+
+                <a href="#" class="nav-link"
+                   data-page="schedule">Study Schedule</a>
+
+                <a href="#" class="nav-link"
+                   data-page="focus">Focus Room</a>
+
+                <a href="#" class="nav-link"
+                   data-page="exams">Exam Countdown</a>
+
+                <a href="#" class="nav-link"
+                   data-page="progress">Progress Tracker</a>
+
+                <a href="#" class="nav-link"
+                   data-page="goals">My Goals</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Study smart. Stay consistent.</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="greeting">YOUR PERSONAL STUDY SPACE</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="profile">
+                    <span>Student</span>
+                </div>
+            </header>
+
+
+            <!-- DASHBOARD PAGE -->
+            <section class="page active" id="dashboard">
+
+                <div class="welcome-card">
+                    <p>WELCOME BACK!</p>
+                    <h2>Make today count.</h2>
+                    <p>
+                        Small steps every day lead to
+                        big achievements.
+                    </p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Tasks</p>
+                        <h2>12</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Completed Tasks</p>
+                        <h2>8</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Study Hours</p>
+                        <h2>3.5</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Active Subjects</p>
+                        <h2>5</h2>
+                    </div>
+
+                </div>
+
+                <div class="content-card">
+                    <h3>Today's Progress</h3>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+
+                    <p>Keep going! You're making progress.</p>
+                </div>
+
+            </section>
+
+
+            <!-- OTHER PAGE PLACEHOLDERS -->
+            <section class="page" id="tasks">
+                <h2>My Tasks</h2>
+                <p>Manage your study tasks here.</p>
+            </section>
+
+            <section class="page" id="subjects">
+                <h2>My Subjects</h2>
+                <p>Organize your subjects here.</p>
+            </section>
+
+            <section class="page" id="schedule">
+                <h2>Study Schedule</h2>
+                <p>Plan your study timetable here.</p>
+            </section>
+
+            <section class="page" id="focus">
+                <h2>Focus Room</h2>
+                <p>Your Pomodoro timer will appear here.</p>
+            </section>
+
+            <section class="page" id="exams">
+                <h2>Exam Countdown</h2>
+                <p>Track your upcoming exams here.</p>
+            </section>
+
+            <section class="page" id="progress">
+                <h2>Progress Tracker</h2>
+                <p>View your study analytics here.</p>
+            </section>
+
+            <section class="page" id="goals">
+                <h2>My Goals</h2>
+                <p>Set your study goals here.</p>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
