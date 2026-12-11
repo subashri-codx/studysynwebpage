@@ -1,42 +1,389 @@
 
-// Select all navigation links
-const navLinks = document.querySelectorAll(".nav-link");
+// ===================================
+// 1. SAMPLE STUDY DATA
+// ===================================
 
-// Select all page sections
+function getDateOffset(days) {
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+let tasks = [
+    {
+        id: 1,
+        title: "Complete HTML practice",
+        subject: "Web Development",
+        date: getDateOffset(0),
+        completed: true
+    },
+    {
+        id: 2,
+        title: "Revise JavaScript basics",
+        subject: "Web Development",
+        date: getDateOffset(0),
+        completed: false
+    },
+    {
+        id: 3,
+        title: "Study Binary Trees",
+        subject: "Data Structures",
+        date: getDateOffset(0),
+        completed: false
+    },
+    {
+        id: 4,
+        title: "Complete Python assignment",
+        subject: "Python",
+        date: getDateOffset(2),
+        completed: false
+    },
+    {
+        id: 5,
+        title: "Revise Operating Systems",
+        subject: "Operating Systems",
+        date: getDateOffset(4),
+        completed: false
+    }
+];
+
+let subjects = [
+    "Web Development",
+    "Data Structures",
+    "Python",
+    "Operating Systems",
+    "Digital Electronics"
+];
+
+let totalStudyHours = 3.5;
+
+let weeklyHours = [
+    1.5, 2, 3, 1, 2.5, 3.5, 2
+];
+
+
+// ===================================
+// 2. DISPLAY CURRENT DATE
+// ===================================
+
+const dateElement = document.getElementById("currentDate");
+
+const today = new Date();
+
+dateElement.textContent = today.toLocaleDateString(
+    "en-IN",
+    {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    }
+);
+
+
+// ===================================
+// 3. UPDATE STATISTICS
+// ===================================
+
+function updateStatistics() {
+
+    const completedCount = tasks.filter(
+        task => task.completed
+    ).length;
+
+    document.getElementById("totalTasks")
+        .textContent = tasks.length;
+
+    document.getElementById("completedTasks")
+        .textContent = completedCount;
+
+    document.getElementById("studyHours")
+        .textContent = totalStudyHours + "h";
+
+    document.getElementById("activeSubjects")
+        .textContent = subjects.length;
+
+    // Calculate daily completion percentage
+
+    const todayTasks = tasks.filter(
+        task => task.date === getDateOffset(0)
+    );
+
+    const todayCompleted = todayTasks.filter(
+        task => task.completed
+    ).length;
+
+    const percentage = todayTasks.length === 0
+        ? 0
+        : Math.round(
+            (todayCompleted / todayTasks.length) * 100
+        );
+
+    document.getElementById("progressPercentage")
+        .textContent = percentage + "%";
+
+    document.getElementById("progressCircle")
+        .style.background = `conic-gradient(
+            #78977B ${percentage * 3.6}deg,
+            #E8F0E7 ${percentage * 3.6}deg
+        )`;
+
+    let message = "Let's get started!";
+
+    if (percentage === 100 && todayTasks.length > 0) {
+        message = "Amazing! All tasks completed.";
+    } else if (percentage >= 50) {
+        message = "Great work! Keep going.";
+    } else if (percentage > 0) {
+        message = "Good start! Keep it up.";
+    }
+
+    document.getElementById("progressMessage")
+        .textContent = message;
+}
+
+
+// ===================================
+// 4. DISPLAY TODAY'S TASKS
+// ===================================
+
+function displayTodayTasks() {
+
+    const todayTasks = tasks.filter(
+        task => task.date === getDateOffset(0)
+    );
+
+    const taskContainer =
+        document.getElementById("todayTaskList");
+
+    taskContainer.innerHTML = "";
+
+    if (todayTasks.length === 0) {
+        taskContainer.innerHTML =
+            '<p class="task-empty">No tasks planned for today.</p>';
+        return;
+    }
+
+    todayTasks.forEach(function(task) {
+
+        const taskElement = document.createElement("div");
+
+        taskElement.className = "task-item";
+
+        if (task.completed) {
+            taskElement.classList.add("done");
+        }
+
+        taskElement.innerHTML = `
+            <input type="checkbox"
+                   ${task.completed ? "checked" : ""}
+                   aria-label="Complete ${task.title}">
+
+            <div class="task-info">
+                <h4></h4>
+                <p></p>
+            </div>
+        `;
+
+        taskElement.querySelector("h4")
+            .textContent = task.title;
+
+        taskElement.querySelector("p")
+            .textContent = task.subject;
+
+        taskElement.querySelector("input")
+            .addEventListener("change", function() {
+
+                task.completed = this.checked;
+
+                displayTodayTasks();
+                updateStatistics();
+
+            });
+
+        taskContainer.appendChild(taskElement);
+
+    });
+
+}
+
+
+// ===================================
+// 5. UPCOMING DEADLINES
+// ===================================
+
+function displayDeadlines() {
+
+    const container =
+        document.getElementById("deadlineList");
+
+    container.innerHTML = "";
+
+    const upcomingTasks = tasks
+        .filter(task =>
+            !task.completed &&
+            task.date >= getDateOffset(0)
+        )
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .slice(0, 4);
+
+    if (upcomingTasks.length === 0) {
+        container.innerHTML =
+            '<p class="task-empty">No upcoming deadlines.</p>';
+        return;
+    }
+
+    upcomingTasks.forEach(function(task) {
+
+        const date = new Date(task.date + "T00:00:00");
+
+        const formattedDate = date.toLocaleDateString(
+            "en-IN",
+            {
+                day: "numeric",
+                month: "short"
+            }
+        );
+
+        const item = document.createElement("div");
+
+        item.className = "deadline-item";
+
+        item.innerHTML = `
+            <div>
+                <h4></h4>
+                <p></p>
+            </div>
+            <span class="deadline-tag"></span>
+        `;
+
+        item.querySelector("h4").textContent = task.title;
+        item.querySelector("p").textContent = task.subject;
+        item.querySelector(".deadline-tag").textContent =
+            formattedDate;
+
+        container.appendChild(item);
+
+    });
+
+}
+
+
+// ===================================
+// 6. WEEKLY STUDY ACTIVITY
+// ===================================
+
+function displayWeeklyChart() {
+
+    const container =
+        document.getElementById("weeklyChart");
+
+    container.innerHTML = "";
+
+    const days = ["Mon", "Tue", "Wed", "Thu",
+                  "Fri", "Sat", "Sun"];
+
+    const maxHours = Math.max(4, ...weeklyHours);
+
+    weeklyHours.forEach(function(hours, index) {
+
+        const column = document.createElement("div");
+
+        column.className = "chart-column";
+
+        const bar = document.createElement("div");
+
+        bar.className = "chart-bar";
+
+        if (index === (new Date().getDay() + 6) % 7) {
+            bar.classList.add("today");
+        }
+
+        bar.style.height =
+            (hours / maxHours * 100) + "%";
+
+        bar.title = hours + " study hours";
+
+        const label = document.createElement("span");
+
+        label.textContent = days[index];
+
+        column.appendChild(bar);
+        column.appendChild(label);
+
+        container.appendChild(column);
+
+    });
+
+}
+
+
+// ===================================
+// 7. NAVIGATION
+// ===================================
+
+const navLinks = document.querySelectorAll("[data-page]");
+
 const pages = document.querySelectorAll(".page");
 
-// Add click event to every navigation link
 navLinks.forEach(function(link) {
 
     link.addEventListener("click", function(event) {
 
-        // Prevent page reload
         event.preventDefault();
 
-        // Get the selected page name
         const pageName = link.dataset.page;
 
-        // Remove active class from all links
-        navLinks.forEach(function(item) {
-            item.classList.remove("active");
-        });
-
-        // Remove active class from all pages
         pages.forEach(function(page) {
             page.classList.remove("active");
         });
 
-        // Highlight selected navigation link
-        link.classList.add("active");
+        document.querySelectorAll(".nav-link")
+            .forEach(function(item) {
+                item.classList.remove("active");
+            });
 
-        // Display the selected page
         document.getElementById(pageName)
-                .classList.add("active");
+            .classList.add("active");
 
-        // Update the heading
+        const matchingNav = document.querySelector(
+            `.nav-link[data-page="${pageName}"]`
+        );
+
+        if (matchingNav) {
+            matchingNav.classList.add("active");
+        }
+
         document.querySelector(".topbar h1")
-                .textContent = link.textContent;
+            .textContent = matchingNav
+                ? matchingNav.textContent
+                : "Dashboard";
 
     });
 
 });
+
+
+// ===================================
+// 8. INITIALIZE DASHBOARD
+// ===================================
+
+function initializeDashboard() {
+
+    updateStatistics();
+
+    displayTodayTasks();
+
+    displayDeadlines();
+
+    displayWeeklyChart();
+
+}
+
+initializeDashboard();
+
