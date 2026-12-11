@@ -72,89 +72,123 @@
 
 
             <!-- DASHBOARD PAGE -->
-            <section class="page active" id="dashboard">
+            
+<section class="page active" id="dashboard">
 
-                <div class="welcome-card">
-                    <p>WELCOME BACK!</p>
-                    <h2>Make today count.</h2>
-                    <p>
-                        Small steps every day lead to
-                        big achievements.
-                    </p>
+    <!-- WELCOME SECTION -->
+    <div class="welcome-card">
+        <div>
+            <p class="welcome-label">WELCOME BACK!</p>
+            <h2>Make today count.</h2>
+            <p>Your goals, your pace, your progress.</p>
+            <p id="currentDate" class="current-date"></p>
+        </div>
+    </div>
+
+
+    <!-- STATISTICS -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Tasks</p>
+            <h2 id="totalTasks">0</h2>
+            <span>Tasks in your planner</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Completed Tasks</p>
+            <h2 id="completedTasks">0</h2>
+            <span>Tasks successfully finished</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Study Hours</p>
+            <h2 id="studyHours">0h</h2>
+            <span>Total focus time</span>
+        </div>
+
+        <div class="stat-card">
+            <p>Active Subjects</p>
+            <h2 id="activeSubjects">0</h2>
+            <span>Subjects you're learning</span>
+        </div>
+
+    </div>
+
+
+    <!-- MAIN DASHBOARD GRID -->
+    <div class="dashboard-grid">
+
+        <!-- TODAY'S TASKS -->
+        <div class="content-card tasks-card">
+
+            <div class="card-heading">
+                <div>
+                    <h3>Today's Tasks</h3>
+                    <p>Your daily study checklist</p>
                 </div>
 
-                <div class="stats-grid">
+                <a href="#" class="view-link"
+                   data-page="tasks">View all</a>
+            </div>
 
-                    <div class="stat-card">
-                        <p>Total Tasks</p>
-                        <h2>12</h2>
-                    </div>
+            <div id="todayTaskList"></div>
 
-                    <div class="stat-card">
-                        <p>Completed Tasks</p>
-                        <h2>8</h2>
-                    </div>
+        </div>
 
-                    <div class="stat-card">
-                        <p>Study Hours</p>
-                        <h2>3.5</h2>
-                    </div>
 
-                    <div class="stat-card">
-                        <p>Active Subjects</p>
-                        <h2>5</h2>
-                    </div>
+        <!-- DAILY PROGRESS -->
+        <div class="content-card daily-progress">
 
+            <h3>Daily Progress</h3>
+            <p>Keep moving towards your goals.</p>
+
+            <div class="progress-circle"
+                 id="progressCircle">
+
+                <div class="circle-inner">
+                    <h2 id="progressPercentage">0%</h2>
+                    <span>Completed</span>
                 </div>
 
-                <div class="content-card">
-                    <h3>Today's Progress</h3>
+            </div>
 
-                    <div class="progress-bar">
-                        <div class="progress-fill"></div>
-                    </div>
+            <p id="progressMessage" class="progress-message">
+                Let's get started!
+            </p>
 
-                    <p>Keep going! You're making progress.</p>
+        </div>
+
+
+        <!-- UPCOMING DEADLINES -->
+        <div class="content-card deadlines-card">
+
+            <div class="card-heading">
+                <div>
+                    <h3>Upcoming Deadlines</h3>
+                    <p>Don't miss your important tasks</p>
                 </div>
+            </div>
 
-            </section>
+            <div id="deadlineList"></div>
+
+        </div>
 
 
-            <!-- OTHER PAGE PLACEHOLDERS -->
-            <section class="page" id="tasks">
-                <h2>My Tasks</h2>
-                <p>Manage your study tasks here.</p>
-            </section>
+        <!-- WEEKLY STUDY ACTIVITY -->
+        <div class="content-card weekly-card">
 
-            <section class="page" id="subjects">
-                <h2>My Subjects</h2>
-                <p>Organize your subjects here.</p>
-            </section>
+            <h3>Weekly Study Activity</h3>
+            <p>Your study hours throughout the week</p>
 
-            <section class="page" id="schedule">
-                <h2>Study Schedule</h2>
-                <p>Plan your study timetable here.</p>
-            </section>
+            <div class="weekly-chart" id="weeklyChart"></div>
 
-            <section class="page" id="focus">
-                <h2>Focus Room</h2>
-                <p>Your Pomodoro timer will appear here.</p>
-            </section>
+        </div>
 
-            <section class="page" id="exams">
-                <h2>Exam Countdown</h2>
-                <p>Track your upcoming exams here.</p>
-            </section>
+    </div>
 
-            <section class="page" id="progress">
-                <h2>Progress Tracker</h2>
-                <p>View your study analytics here.</p>
-            </section>
+</section>
 
-            <section class="page" id="goals">
-                <h2>My Goals</h2>
-                <p>Set your study goals here.</p>
-            </section>
 
         </main>
 
