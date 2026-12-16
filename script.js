@@ -1,4 +1,10 @@
 
+
+// ===================================
+// STUDYSYN - COMPLETE SCRIPT
+// ===================================
+
+
 // ===================================
 // 1. SAMPLE STUDY DATA
 // ===================================
@@ -15,17 +21,23 @@ function getDateOffset(days) {
 }
 
 
-   // LOAD TASKS FROM LOCAL STORAGE
-let tasks = JSON.parse(localStorage.getItem("studysynTasks")) || [];
+// LOAD TASKS FROM LOCAL STORAGE
+let tasks = [];
+
+try {
+    tasks = JSON.parse(localStorage.getItem("studysynTasks")) || [];
+} catch (error) {
+    console.error("Could not load saved tasks:", error);
+    tasks = [];
+}
+
 
 // SAVE TASKS TO LOCAL STORAGE
 function saveTasks() {
-
     localStorage.setItem(
         "studysynTasks",
         JSON.stringify(tasks)
     );
-
 }
 
 
@@ -50,21 +62,23 @@ let weeklyHours = [
 
 const dateElement = document.getElementById("currentDate");
 
-const today = new Date();
+if (dateElement) {
+    const today = new Date();
 
-dateElement.textContent = today.toLocaleDateString(
-    "en-IN",
-    {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-    }
-);
+    dateElement.textContent = today.toLocaleDateString(
+        "en-IN",
+        {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }
+    );
+}
 
 
 // ===================================
-// 3. UPDATE STATISTICS
+// 3. UPDATE DASHBOARD STATISTICS
 // ===================================
 
 function updateStatistics() {
@@ -73,19 +87,29 @@ function updateStatistics() {
         task => task.completed
     ).length;
 
-    document.getElementById("totalTasks")
-        .textContent = tasks.length;
+    const totalTasksElement = document.getElementById("totalTasks");
+    const completedTasksElement = document.getElementById("completedTasks");
+    const studyHoursElement = document.getElementById("studyHours");
+    const activeSubjectsElement = document.getElementById("activeSubjects");
 
-    document.getElementById("completedTasks")
-        .textContent = completedCount;
+    if (totalTasksElement) {
+        totalTasksElement.textContent = tasks.length;
+    }
 
-    document.getElementById("studyHours")
-        .textContent = totalStudyHours + "h";
+    if (completedTasksElement) {
+        completedTasksElement.textContent = completedCount;
+    }
 
-    document.getElementById("activeSubjects")
-        .textContent = subjects.length;
+    if (studyHoursElement) {
+        studyHoursElement.textContent = totalStudyHours + "h";
+    }
 
-    // Calculate daily completion percentage
+    if (activeSubjectsElement) {
+        activeSubjectsElement.textContent = subjects.length;
+    }
+
+
+    // Calculate today's completion percentage
 
     const todayTasks = tasks.filter(
         task => task.date === getDateOffset(0)
@@ -101,14 +125,28 @@ function updateStatistics() {
             (todayCompleted / todayTasks.length) * 100
         );
 
-    document.getElementById("progressPercentage")
-        .textContent = percentage + "%";
 
-    document.getElementById("progressCircle")
-        .style.background = `conic-gradient(
+    const percentageElement =
+        document.getElementById("progressPercentage");
+
+    const progressCircle =
+        document.getElementById("progressCircle");
+
+    const progressMessage =
+        document.getElementById("progressMessage");
+
+
+    if (percentageElement) {
+        percentageElement.textContent = percentage + "%";
+    }
+
+    if (progressCircle) {
+        progressCircle.style.background = `conic-gradient(
             #78977B ${percentage * 3.6}deg,
             #E8F0E7 ${percentage * 3.6}deg
         )`;
+    }
+
 
     let message = "Let's get started!";
 
@@ -120,8 +158,9 @@ function updateStatistics() {
         message = "Good start! Keep it up.";
     }
 
-    document.getElementById("progressMessage")
-        .textContent = message;
+    if (progressMessage) {
+        progressMessage.textContent = message;
+    }
 }
 
 
@@ -138,6 +177,8 @@ function displayTodayTasks() {
     const taskContainer =
         document.getElementById("todayTaskList");
 
+    if (!taskContainer) return;
+
     taskContainer.innerHTML = "";
 
     if (todayTasks.length === 0) {
@@ -145,6 +186,7 @@ function displayTodayTasks() {
             '<p class="task-empty">No tasks planned for today.</p>';
         return;
     }
+
 
     todayTasks.forEach(function(task) {
 
@@ -156,32 +198,40 @@ function displayTodayTasks() {
             taskElement.classList.add("done");
         }
 
-        taskElement.innerHTML = `
-            <input type="checkbox"
-                   ${task.completed ? "checked" : ""}
-                   aria-label="Complete ${task.title}">
 
-            <div class="task-info">
-                <h4></h4>
-                <p></p>
-            </div>
-        `;
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.completed;
+        checkbox.setAttribute("aria-label", "Complete " + task.title);
 
-        taskElement.querySelector("h4")
-            .textContent = task.title;
 
-        taskElement.querySelector("p")
-            .textContent = task.subject;
+        const taskInfo = document.createElement("div");
+        taskInfo.className = "task-info";
 
-        taskElement.querySelector("input")
-            .addEventListener("change", function() {
+        const heading = document.createElement("h4");
+        heading.textContent = task.title;
 
-                task.completed = this.checked;
+        const subjectText = document.createElement("p");
+        subjectText.textContent = task.subject;
 
-                displayTodayTasks();
-                updateStatistics();
+        taskInfo.append(heading, subjectText);
 
-            });
+
+        checkbox.addEventListener("change", function() {
+
+            task.completed = checkbox.checked;
+
+            saveTasks();
+
+            displayTodayTasks();
+            displayAllTasks();
+            displayDeadlines();
+            updateStatistics();
+
+        });
+
+
+        taskElement.append(checkbox, taskInfo);
 
         taskContainer.appendChild(taskElement);
 
@@ -199,7 +249,10 @@ function displayDeadlines() {
     const container =
         document.getElementById("deadlineList");
 
+    if (!container) return;
+
     container.innerHTML = "";
+
 
     const upcomingTasks = tasks
         .filter(task =>
@@ -209,11 +262,13 @@ function displayDeadlines() {
         .sort((a, b) => a.date.localeCompare(b.date))
         .slice(0, 4);
 
+
     if (upcomingTasks.length === 0) {
         container.innerHTML =
             '<p class="task-empty">No upcoming deadlines.</p>';
         return;
     }
+
 
     upcomingTasks.forEach(function(task) {
 
@@ -227,22 +282,28 @@ function displayDeadlines() {
             }
         );
 
+
         const item = document.createElement("div");
 
         item.className = "deadline-item";
 
-        item.innerHTML = `
-            <div>
-                <h4></h4>
-                <p></p>
-            </div>
-            <span class="deadline-tag"></span>
-        `;
+        const details = document.createElement("div");
 
-        item.querySelector("h4").textContent = task.title;
-        item.querySelector("p").textContent = task.subject;
-        item.querySelector(".deadline-tag").textContent =
-            formattedDate;
+        const heading = document.createElement("h4");
+        heading.textContent = task.title;
+
+        const subjectText = document.createElement("p");
+        subjectText.textContent = task.subject;
+
+        details.append(heading, subjectText);
+
+
+        const dateTag = document.createElement("span");
+        dateTag.className = "deadline-tag";
+        dateTag.textContent = formattedDate;
+
+
+        item.append(details, dateTag);
 
         container.appendChild(item);
 
@@ -260,12 +321,18 @@ function displayWeeklyChart() {
     const container =
         document.getElementById("weeklyChart");
 
+    if (!container) return;
+
     container.innerHTML = "";
 
-    const days = ["Mon", "Tue", "Wed", "Thu",
-                  "Fri", "Sat", "Sun"];
+
+    const days = [
+        "Mon", "Tue", "Wed", "Thu",
+        "Fri", "Sat", "Sun"
+    ];
 
     const maxHours = Math.max(4, ...weeklyHours);
+
 
     weeklyHours.forEach(function(hours, index) {
 
@@ -273,22 +340,27 @@ function displayWeeklyChart() {
 
         column.className = "chart-column";
 
+
         const bar = document.createElement("div");
 
         bar.className = "chart-bar";
 
+
         if (index === (new Date().getDay() + 6) % 7) {
             bar.classList.add("today");
         }
+
 
         bar.style.height =
             (hours / maxHours * 100) + "%";
 
         bar.title = hours + " study hours";
 
+
         const label = document.createElement("span");
 
         label.textContent = days[index];
+
 
         column.appendChild(bar);
         column.appendChild(label);
@@ -301,16 +373,64 @@ function displayWeeklyChart() {
 
 
 // ===================================
-// 7. NAVIGATION
+// 7. SIDEBAR NAVIGATION
 // ===================================
 
-// SELECT ALL PAGE LINKS
 const navLinks = document.querySelectorAll("[data-page]");
 
-// SELECT ALL PAGE SECTIONS
-const pages = document.querySelectorAll(".page");
 
-// HANDLE PAGE NAVIGATION
+function showPage(pageName) {
+
+    const selectedPage = document.getElementById(pageName);
+
+    if (!selectedPage) {
+        console.error("Page not found:", pageName);
+        return;
+    }
+
+
+    // Hide all pages
+
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+
+    // Show selected page
+
+    selectedPage.classList.add("active");
+
+
+    // Update sidebar highlight
+
+    document.querySelectorAll(".nav-link").forEach(function(item) {
+        item.classList.remove("active");
+    });
+
+
+    const matchingNav = document.querySelector(
+        `.nav-link[data-page="${pageName}"]`
+    );
+
+
+    if (matchingNav) {
+        matchingNav.classList.add("active");
+    }
+
+
+    // Update topbar heading
+
+    const pageHeading = document.querySelector(".topbar h1");
+
+    if (pageHeading) {
+        pageHeading.textContent = matchingNav
+            ? matchingNav.textContent.trim()
+            : pageName;
+    }
+
+}
+
+
 navLinks.forEach(function(link) {
 
     link.addEventListener("click", function(event) {
@@ -319,53 +439,339 @@ navLinks.forEach(function(link) {
 
         const pageName = link.dataset.page;
 
-        // Find the selected page
-        const selectedPage = document.getElementById(pageName);
-
-        if (!selectedPage) {
-            console.error("Page not found:", pageName);
-            return;
-        }
-
-        // Hide all pages
-        pages.forEach(function(page) {
-            page.classList.remove("active");
-        });
-
-        // Show selected page
-        selectedPage.classList.add("active");
-
-        // Remove active highlight from all sidebar links
-        document.querySelectorAll(".nav-link").forEach(function(item) {
-            item.classList.remove("active");
-        });
-
-        // Highlight the matching sidebar link
-        const matchingNav = document.querySelector(
-            `.nav-link[data-page="${pageName}"]`
-        );
-
-        if (matchingNav) {
-            matchingNav.classList.add("active");
-        }
-
-        // Update page heading
-        const pageHeading = document.querySelector(".topbar h1");
-
-        if (pageHeading) {
-            pageHeading.textContent = matchingNav
-                ? matchingNav.textContent.trim()
-                : pageName;
-        }
+        showPage(pageName);
 
     });
 
 });
 
 
+// ===================================
+// 8. MY TASKS - ADD, DISPLAY, EDIT
+// AND DELETE
+// ===================================
+
+const taskForm = document.getElementById("taskForm");
+
+const taskList = document.getElementById("taskList");
+
+
+// DISPLAY ALL TASKS
+
+function displayAllTasks() {
+
+    if (!taskList) return;
+
+    taskList.innerHTML = "";
+
+
+    if (tasks.length === 0) {
+
+        taskList.innerHTML =
+            "<p>No tasks added yet. Start by creating your first task!</p>";
+
+        return;
+    }
+
+
+    tasks.forEach(function(task) {
+
+        const taskItem = document.createElement("div");
+
+        taskItem.className = "task-item";
+
+
+        // Task title
+
+        const taskTitle = document.createElement("h4");
+
+        taskTitle.textContent = task.title;
+
+
+        // Subject
+
+        const taskSubject = document.createElement("p");
+
+        taskSubject.textContent = "Subject: " + task.subject;
+
+
+        // Due date
+
+        const taskDate = document.createElement("p");
+
+        taskDate.textContent = "Due: " + task.date;
+
+
+        // Completion checkbox
+
+        const completeLabel = document.createElement("label");
+
+        const completeCheckbox = document.createElement("input");
+
+        completeCheckbox.type = "checkbox";
+
+        completeCheckbox.checked = Boolean(task.completed);
+
+
+        completeCheckbox.addEventListener("change", function() {
+
+            task.completed = completeCheckbox.checked;
+
+            saveTasks();
+
+            displayAllTasks();
+            displayTodayTasks();
+            displayDeadlines();
+            updateStatistics();
+
+        });
+
+
+        completeLabel.appendChild(completeCheckbox);
+        completeLabel.append(" Completed");
+
+
+        // EDIT BUTTON
+
+        const editButton = document.createElement("button");
+
+        editButton.textContent = "Edit";
+
+        editButton.className = "edit-btn";
+
+
+        editButton.addEventListener("click", function() {
+
+            if (!taskForm) return;
+
+
+            // Fill form with existing task details
+
+            document.getElementById("taskTitle").value = task.title;
+
+            document.getElementById("taskSubject").value = task.subject;
+
+            document.getElementById("taskDate").value = task.date;
+
+
+            // Remember task ID
+
+            taskForm.dataset.editingId = String(task.id);
+
+
+            // Change button text
+
+            const submitButton = taskForm.querySelector(
+                "button[type='submit']"
+            );
+
+            if (submitButton) {
+                submitButton.textContent = "Update Task";
+            }
+
+
+            // Open My Tasks page
+
+            showPage("tasks");
+
+
+            document.getElementById("taskTitle").focus();
+
+        });
+
+
+        // DELETE BUTTON
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+
+        deleteButton.className = "delete-btn";
+
+
+        deleteButton.addEventListener("click", function() {
+
+            const confirmDelete = confirm(
+                "Are you sure you want to delete this task?"
+            );
+
+            if (!confirmDelete) return;
+
+
+            const taskIndex = tasks.findIndex(function(item) {
+                return item.id === task.id;
+            });
+
+
+            if (taskIndex !== -1) {
+
+                tasks.splice(taskIndex, 1);
+
+                saveTasks();
+
+            }
+
+
+            displayAllTasks();
+            displayTodayTasks();
+            displayDeadlines();
+            updateStatistics();
+
+        });
+
+
+        // Completed task styling
+
+        if (task.completed) {
+            taskItem.classList.add("completed");
+        }
+
+
+        // Add all elements to task item
+
+        taskItem.append(
+            taskTitle,
+            taskSubject,
+            taskDate,
+            completeLabel,
+            editButton,
+            deleteButton
+        );
+
+
+        taskList.appendChild(taskItem);
+
+    });
+
+}
+
 
 // ===================================
-// 8. INITIALIZE DASHBOARD
+// 9. ADD OR UPDATE TASK
+// ===================================
+
+if (taskForm) {
+
+    taskForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+
+        const title =
+            document.getElementById("taskTitle").value.trim();
+
+        const subject =
+            document.getElementById("taskSubject").value.trim();
+
+        const date =
+            document.getElementById("taskDate").value;
+
+
+        // Validate form
+
+        if (!title || !subject || !date) {
+
+            alert("Please fill in all task details.");
+
+            return;
+        }
+
+
+        const editingId = taskForm.dataset.editingId;
+
+
+        // UPDATE EXISTING TASK
+
+        if (editingId) {
+
+            const taskToUpdate = tasks.find(function(task) {
+                return String(task.id) === editingId;
+            });
+
+
+            if (taskToUpdate) {
+
+                taskToUpdate.title = title;
+
+                taskToUpdate.subject = subject;
+
+                taskToUpdate.date = date;
+
+            }
+
+
+            delete taskForm.dataset.editingId;
+
+        } else {
+
+
+            // CREATE NEW TASK
+
+            const newTask = {
+
+                id: Date.now(),
+
+                title: title,
+
+                subject: subject,
+
+                date: date,
+
+                completed: false
+
+            };
+
+
+            tasks.push(newTask);
+
+        }
+
+
+        // Save updated task list
+
+        saveTasks();
+
+
+        // Reset form button text
+
+        const submitButton = taskForm.querySelector(
+            "button[type='submit']"
+        );
+
+        if (submitButton) {
+            submitButton.textContent = "Add Task";
+        }
+
+
+        // Refresh dashboard and task list
+
+        displayAllTasks();
+
+        displayTodayTasks();
+
+        displayDeadlines();
+
+        updateStatistics();
+
+
+        // Clear form
+
+        taskForm.reset();
+
+
+        alert(
+            editingId
+                ? "Your task has been updated successfully!"
+                : "Your task has been added successfully!"
+        );
+
+    });
+
+}
+
+
+// ===================================
+// 10. INITIALIZE STUDYSYN
 // ===================================
 
 function initializeDashboard() {
@@ -378,204 +784,11 @@ function initializeDashboard() {
 
     displayWeeklyChart();
 
+    displayAllTasks();
+
 }
+
+
+// START APPLICATION
 
 initializeDashboard();
-
-
-// ===================================
-// MY TASKS - ADD, DISPLAY AND MANAGE
-// ===================================
-
-// Get the task form
-const taskForm = document.getElementById("taskForm");
-
-// Get the task list container
-const taskList = document.getElementById("taskList");
-
-// Display all tasks
-function displayAllTasks() {
-
-    taskList.innerHTML = "";
-
-    if (tasks.length === 0) {
-        taskList.innerHTML =
-            "<p>No tasks added yet. Start by creating your first task!</p>";
-        return;
-    }
-
-    tasks.forEach(function(task) {
-
-        const taskItem = document.createElement("div");
-        taskItem.className = "task-item";
-
-        const taskTitle = document.createElement("h4");
-        taskTitle.textContent = task.title;
-
-        const taskSubject = document.createElement("p");
-        taskSubject.textContent = "Subject: " + task.subject;
-
-        const taskDate = document.createElement("p");
-        taskDate.textContent = "Due: " + task.date;
-
-        const completeLabel = document.createElement("label");
-
-        const completeCheckbox = document.createElement("input");
-        completeCheckbox.type = "checkbox";
-        completeCheckbox.checked = task.completed;
-
-        completeCheckbox.addEventListener("change", function() {
-
-            task.completed = completeCheckbox.checked;
-            saveTasks();
-
-            displayAllTasks();
-            updateStatistics();
-            displayTodayTasks();
-
-        });
-
-        completeLabel.appendChild(completeCheckbox);
-        completeLabel.append(" Completed");
-
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Delete";
-        deleteButton.className = "delete-btn";
-
-        deleteButton.addEventListener("click", function() {
-
-// CREATE EDIT BUTTON
-const editButton = document.createElement("button");
-
-editButton.textContent = "Edit";
-editButton.className = "edit-btn";
-
-editButton.addEventListener("click", function() {
-
-    // Put existing task details into the form
-    document.getElementById("taskTitle").value = task.title;
-    document.getElementById("taskSubject").value = task.subject;
-    document.getElementById("taskDate").value = task.date;
-
-    // Remember which task is being edited
-    document.getElementById("taskForm").dataset.editingId = task.id;
-
-    // Change button text
-    document.querySelector("#taskForm button[type='submit']")
-        .textContent = "Update Task";
-
-    // Navigate to My Tasks page
-    document.getElementById("tasks").classList.add("active");
-
-    document.querySelectorAll(".page").forEach(function(page) {
-        if (page.id !== "tasks") {
-            page.classList.remove("active");
-        }
-    });
-
-    document.getElementById("taskTitle").focus();
-
-});
-
-
-            const taskIndex = tasks.findIndex(function(item) {
-                return item.id === task.id;
-            });
-
-           if (taskIndex !== -1) {
-    tasks.splice(taskIndex, 1);
-    saveTasks();
-}
-
-            displayAllTasks();
-            updateStatistics();
-            displayTodayTasks();
-
-        });
-
-        if (task.completed) {
-            taskItem.classList.add("completed");
-        }
-
-        taskItem.append(
-            taskTitle,
-            taskSubject,
-            taskDate,
-            completeLabel,
-            deleteButton
-        );
-
-        taskList.appendChild(taskItem);
-
-    });
-}
-
-
-// Handle Add Task form submission
-taskForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const title = document.getElementById("taskTitle").value.trim();
-    const subject = document.getElementById("taskSubject").value.trim();
-    const date = document.getElementById("taskDate").value;
-
-    if (!title || !subject || !date) {
-        alert("Please fill in all task details.");
-        return;
-    }
-
-   
-// CHECK WHETHER USER IS EDITING OR ADDING
-const editingId = taskForm.dataset.editingId;
-
-if (editingId) {
-
-    // UPDATE EXISTING TASK
-    const taskToUpdate = tasks.find(function(task) {
-        return String(task.id) === editingId;
-    });
-
-    if (taskToUpdate) {
-        taskToUpdate.title = title;
-        taskToUpdate.subject = subject;
-        taskToUpdate.date = date;
-    }
-
-    delete taskForm.dataset.editingId;
-
-} else {
-
-    // CREATE NEW TASK
-    const newTask = {
-        id: Date.now(),
-        title: title,
-        subject: subject,
-        date: date,
-        completed: false
-    };
-
-    tasks.push(newTask);
-
-}
-
-saveTasks();
-
-// Reset button text
-document.querySelector("#taskForm button[type='submit']")
-    .textContent = "Add Task";
-
-
-    displayAllTasks();
-    updateStatistics();
-    displayTodayTasks();
-
-    taskForm.reset();
-
-    alert("Your task has been added successfully!");
-
-});
-
-
-// Display existing tasks when the page loads
-displayAllTasks();
