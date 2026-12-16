@@ -327,10 +327,13 @@ function displayWeeklyChart() {
 // 7. NAVIGATION
 // ===================================
 
+// SELECT ALL PAGE LINKS
 const navLinks = document.querySelectorAll("[data-page]");
 
+// SELECT ALL PAGE SECTIONS
 const pages = document.querySelectorAll(".page");
 
+// HANDLE PAGE NAVIGATION
 navLinks.forEach(function(link) {
 
     link.addEventListener("click", function(event) {
@@ -339,23 +342,28 @@ navLinks.forEach(function(link) {
 
         const pageName = link.dataset.page;
 
+        // Find the selected page
+        const selectedPage = document.getElementById(pageName);
+
+        if (!selectedPage) {
+            console.error("Page not found:", pageName);
+            return;
+        }
+
+        // Hide all pages
         pages.forEach(function(page) {
             page.classList.remove("active");
         });
 
-        document.querySelectorAll(".nav-link")
-            .forEach(function(item) {
-                item.classList.remove("active");
-            });
+        // Show selected page
+        selectedPage.classList.add("active");
 
-       const selectedPage = document.getElementById(pageName);
+        // Remove active highlight from all sidebar links
+        document.querySelectorAll(".nav-link").forEach(function(item) {
+            item.classList.remove("active");
+        });
 
-if (selectedPage) {
-    selectedPage.classList.add("active");
-} else {
-    console.error("Page not found:", pageName);
-}
-
+        // Highlight the matching sidebar link
         const matchingNav = document.querySelector(
             `.nav-link[data-page="${pageName}"]`
         );
@@ -364,14 +372,19 @@ if (selectedPage) {
             matchingNav.classList.add("active");
         }
 
-        document.querySelector(".topbar h1")
-            .textContent = matchingNav
-                ? matchingNav.textContent
-                : "Dashboard";
+        // Update page heading
+        const pageHeading = document.querySelector(".topbar h1");
+
+        if (pageHeading) {
+            pageHeading.textContent = matchingNav
+                ? matchingNav.textContent.trim()
+                : pageName;
+        }
 
     });
 
 });
+
 
 
 // ===================================
