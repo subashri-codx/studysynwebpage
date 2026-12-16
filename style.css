@@ -640,3 +640,53 @@ nav {
         width: 100%;
     }
 }
+
+/* INDIVIDUAL TASK ITEMS */
+
+.task-item {
+    background: #f8fbf8;
+    border: 1px solid #e1e9e1;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 14px;
+}
+
+.task-item h4 {
+    color: #263f35;
+    margin-bottom: 8px;
+}
+
+.task-item p {
+    color: #718078;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.task-item label {
+    display: block;
+    color: #526b59;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.task-item.completed {
+    opacity: 0.7;
+    background: #edf4ed;
+}
+
+.task-item.completed h4 {
+    text-decoration: line-through;
+}
+
+.delete-btn {
+    padding: 8px 15px;
+    background: #f5e6e4;
+    color: #a34d46;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #efd4d1;
+}
