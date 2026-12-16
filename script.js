@@ -405,3 +405,133 @@ function initializeDashboard() {
 
 initializeDashboard();
 
+
+// ===================================
+// MY TASKS - ADD, DISPLAY AND MANAGE
+// ===================================
+
+// Get the task form
+const taskForm = document.getElementById("taskForm");
+
+// Get the task list container
+const taskList = document.getElementById("taskList");
+
+// Display all tasks
+function displayAllTasks() {
+
+    taskList.innerHTML = "";
+
+    if (tasks.length === 0) {
+        taskList.innerHTML =
+            "<p>No tasks added yet. Start by creating your first task!</p>";
+        return;
+    }
+
+    tasks.forEach(function(task) {
+
+        const taskItem = document.createElement("div");
+        taskItem.className = "task-item";
+
+        const taskTitle = document.createElement("h4");
+        taskTitle.textContent = task.title;
+
+        const taskSubject = document.createElement("p");
+        taskSubject.textContent = "Subject: " + task.subject;
+
+        const taskDate = document.createElement("p");
+        taskDate.textContent = "Due: " + task.date;
+
+        const completeLabel = document.createElement("label");
+
+        const completeCheckbox = document.createElement("input");
+        completeCheckbox.type = "checkbox";
+        completeCheckbox.checked = task.completed;
+
+        completeCheckbox.addEventListener("change", function() {
+
+            task.completed = completeCheckbox.checked;
+
+            displayAllTasks();
+            updateStatistics();
+            displayTodayTasks();
+
+        });
+
+        completeLabel.appendChild(completeCheckbox);
+        completeLabel.append(" Completed");
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-btn";
+
+        deleteButton.addEventListener("click", function() {
+
+            const taskIndex = tasks.findIndex(function(item) {
+                return item.id === task.id;
+            });
+
+            if (taskIndex !== -1) {
+                tasks.splice(taskIndex, 1);
+            }
+
+            displayAllTasks();
+            updateStatistics();
+            displayTodayTasks();
+
+        });
+
+        if (task.completed) {
+            taskItem.classList.add("completed");
+        }
+
+        taskItem.append(
+            taskTitle,
+            taskSubject,
+            taskDate,
+            completeLabel,
+            deleteButton
+        );
+
+        taskList.appendChild(taskItem);
+
+    });
+}
+
+
+// Handle Add Task form submission
+taskForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const title = document.getElementById("taskTitle").value.trim();
+    const subject = document.getElementById("taskSubject").value.trim();
+    const date = document.getElementById("taskDate").value;
+
+    if (!title || !subject || !date) {
+        alert("Please fill in all task details.");
+        return;
+    }
+
+    const newTask = {
+        id: Date.now(),
+        title: title,
+        subject: subject,
+        date: date,
+        completed: false
+    };
+
+    tasks.push(newTask);
+
+    displayAllTasks();
+    updateStatistics();
+    displayTodayTasks();
+
+    taskForm.reset();
+
+    alert("Your task has been added successfully!");
+
+});
+
+
+// Display existing tasks when the page loads
+displayAllTasks();
