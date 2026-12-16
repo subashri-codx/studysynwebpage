@@ -690,3 +690,26 @@ nav {
 .delete-btn:hover {
     background: #efd4d1;
 }
+
+/* EDIT TASK BUTTON */
+
+.edit-btn {
+    padding: 8px 15px;
+    margin-right: 10px;
+    background-color: #e5eee7;
+    color: #526f59;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.edit-btn:hover {
+    background-color: #d4e4d7;
+}
+
+/* TASK ACTION BUTTONS */
+
+.task-item button {
+    margin-top: 8px;
+}
