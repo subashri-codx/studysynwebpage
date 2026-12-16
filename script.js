@@ -14,43 +14,20 @@ function getDateOffset(days) {
     return `${year}-${month}-${day}`;
 }
 
-let tasks = [
-    {
-        id: 1,
-        title: "Complete HTML practice",
-        subject: "Web Development",
-        date: getDateOffset(0),
-        completed: true
-    },
-    {
-        id: 2,
-        title: "Revise JavaScript basics",
-        subject: "Web Development",
-        date: getDateOffset(0),
-        completed: false
-    },
-    {
-        id: 3,
-        title: "Study Binary Trees",
-        subject: "Data Structures",
-        date: getDateOffset(0),
-        completed: false
-    },
-    {
-        id: 4,
-        title: "Complete Python assignment",
-        subject: "Python",
-        date: getDateOffset(2),
-        completed: false
-    },
-    {
-        id: 5,
-        title: "Revise Operating Systems",
-        subject: "Operating Systems",
-        date: getDateOffset(4),
-        completed: false
-    }
-];
+
+   // LOAD TASKS FROM LOCAL STORAGE
+let tasks = JSON.parse(localStorage.getItem("studysynTasks")) || [];
+
+// SAVE TASKS TO LOCAL STORAGE
+function saveTasks() {
+
+    localStorage.setItem(
+        "studysynTasks",
+        JSON.stringify(tasks)
+    );
+
+}
+
 
 let subjects = [
     "Web Development",
@@ -450,6 +427,7 @@ function displayAllTasks() {
         completeCheckbox.addEventListener("change", function() {
 
             task.completed = completeCheckbox.checked;
+            saveTasks();
 
             displayAllTasks();
             updateStatistics();
@@ -470,9 +448,10 @@ function displayAllTasks() {
                 return item.id === task.id;
             });
 
-            if (taskIndex !== -1) {
-                tasks.splice(taskIndex, 1);
-            }
+           if (taskIndex !== -1) {
+    tasks.splice(taskIndex, 1);
+    saveTasks();
+}
 
             displayAllTasks();
             updateStatistics();
@@ -521,6 +500,7 @@ taskForm.addEventListener("submit", function(event) {
     };
 
     tasks.push(newTask);
+    saveTasks();
 
     displayAllTasks();
     updateStatistics();
