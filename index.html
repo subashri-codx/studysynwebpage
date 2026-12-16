@@ -191,10 +191,79 @@
 
 
 <!-- MY TASKS PAGE -->
+
+<!-- MY TASKS PAGE -->
 <section class="page" id="tasks">
-    <h2>My Tasks</h2>
-    <p>Organise your daily study activities.</p>
+
+    <div class="page-heading">
+        <p class="welcome-label">STAY ORGANised</p>
+        <h2>My Tasks</h2>
+        <p>Plan your work and complete your study goals.</p>
+    </div>
+
+    <!-- ADD TASK FORM -->
+    <div class="content-card task-form-card">
+
+        <h3>Add a New Task</h3>
+        <p>Enter the details of your study activity.</p>
+
+        <form id="taskForm">
+
+            <div class="form-group">
+                <label for="taskTitle">Task Name</label>
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="Example: Complete Python assignment"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="taskSubject">Subject</label>
+                <input
+                    type="text"
+                    id="taskSubject"
+                    placeholder="Example: Python Programming"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="taskDate">Due Date</label>
+                <input
+                    type="date"
+                    id="taskDate"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Add Task
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- TASK LIST -->
+    <div class="content-card task-list-card">
+
+        <div class="card-heading">
+            <div>
+                <h3>Your Study Tasks</h3>
+                <p>All your planned activities in one place.</p>
+            </div>
+        </div>
+
+        <div id="taskList">
+            <p>No tasks added yet. Start by creating your first task!</p>
+        </div>
+
+    </div>
+
 </section>
+
 
 <!-- SUBJECTS PAGE -->
 <section class="page" id="subjects">
