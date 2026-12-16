@@ -444,6 +444,40 @@ function displayAllTasks() {
 
         deleteButton.addEventListener("click", function() {
 
+// CREATE EDIT BUTTON
+const editButton = document.createElement("button");
+
+editButton.textContent = "Edit";
+editButton.className = "edit-btn";
+
+editButton.addEventListener("click", function() {
+
+    // Put existing task details into the form
+    document.getElementById("taskTitle").value = task.title;
+    document.getElementById("taskSubject").value = task.subject;
+    document.getElementById("taskDate").value = task.date;
+
+    // Remember which task is being edited
+    document.getElementById("taskForm").dataset.editingId = task.id;
+
+    // Change button text
+    document.querySelector("#taskForm button[type='submit']")
+        .textContent = "Update Task";
+
+    // Navigate to My Tasks page
+    document.getElementById("tasks").classList.add("active");
+
+    document.querySelectorAll(".page").forEach(function(page) {
+        if (page.id !== "tasks") {
+            page.classList.remove("active");
+        }
+    });
+
+    document.getElementById("taskTitle").focus();
+
+});
+
+
             const taskIndex = tasks.findIndex(function(item) {
                 return item.id === task.id;
             });
@@ -491,6 +525,28 @@ taskForm.addEventListener("submit", function(event) {
         return;
     }
 
+   
+// CHECK WHETHER USER IS EDITING OR ADDING
+const editingId = taskForm.dataset.editingId;
+
+if (editingId) {
+
+    // UPDATE EXISTING TASK
+    const taskToUpdate = tasks.find(function(task) {
+        return String(task.id) === editingId;
+    });
+
+    if (taskToUpdate) {
+        taskToUpdate.title = title;
+        taskToUpdate.subject = subject;
+        taskToUpdate.date = date;
+    }
+
+    delete taskForm.dataset.editingId;
+
+} else {
+
+    // CREATE NEW TASK
     const newTask = {
         id: Date.now(),
         title: title,
@@ -500,7 +556,15 @@ taskForm.addEventListener("submit", function(event) {
     };
 
     tasks.push(newTask);
-    saveTasks();
+
+}
+
+saveTasks();
+
+// Reset button text
+document.querySelector("#taskForm button[type='submit']")
+    .textContent = "Add Task";
+
 
     displayAllTasks();
     updateStatistics();
