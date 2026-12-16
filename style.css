@@ -531,3 +531,112 @@ nav {
         gap: 5px;
     }
 }
+
+/* ==============================
+   MY TASKS PAGE
+============================== */
+
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.page-heading h2 {
+    font-size: 30px;
+    color: #263f35;
+    margin: 8px 0;
+}
+
+.page-heading p {
+    color: #718078;
+}
+
+/* TASK FORM CARD */
+
+.task-form-card {
+    max-width: 750px;
+    margin-bottom: 28px;
+}
+
+.task-form-card h3,
+.task-list-card h3 {
+    color: #263f35;
+    margin-bottom: 8px;
+}
+
+.task-form-card > p,
+.task-list-card p {
+    color: #718078;
+    margin-bottom: 22px;
+}
+
+/* FORM GROUPS */
+
+#taskForm {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #354d41;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dce5dc;
+    border-radius: 9px;
+    background-color: #fbfdfb;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    border-color: #8ba994;
+    box-shadow: 0 0 0 3px rgba(139, 169, 148, 0.15);
+}
+
+/* ADD TASK BUTTON */
+
+.primary-btn {
+    width: fit-content;
+    padding: 13px 25px;
+    background-color: #789681;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.primary-btn:hover {
+    background-color: #607d69;
+}
+
+/* TASK LIST CARD */
+
+.task-list-card {
+    max-width: 750px;
+    min-height: 150px;
+}
+
+@media (max-width: 600px) {
+    .page-heading h2 {
+        font-size: 25px;
+    }
+
+    .primary-btn {
+        width: 100%;
+    }
+}
