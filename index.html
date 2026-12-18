@@ -1,458 +1,518 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>StudySyn | Study Planner</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySyn | Personal Study Planner</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <div class="app-container">
+    <!-- AUTHENTICATION -->
+    <section id="authScreen" class="auth-screen">
+        <div class="auth-card">
+            <div class="brand">StudySyn<span>.</span></div>
+            <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+            <h1 id="authTitle">Welcome back</h1>
+            <p class="muted" id="authDescription">
+                Sign in to continue to your planner.
+            </p>
 
-        <!-- SIDEBAR -->
+            <form id="authForm">
+                <div class="form-group" id="nameGroup" hidden>
+                    <label for="authName">Your name</label>
+                    <input id="authName" type="text" autocomplete="name"
+                           placeholder="Your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="authEmail">Email address</label>
+                    <input id="authEmail" type="email" autocomplete="email"
+                           required placeholder="you@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <input id="authPassword" type="password"
+                           autocomplete="current-password" minlength="6"
+                           required placeholder="At least 6 characters">
+                </div>
+
+                <button class="primary-btn full-width" id="authSubmit"
+                        type="submit">Sign in</button>
+            </form>
+
+            <p class="auth-switch">
+                <span id="authSwitchText">New to StudySyn?</span>
+                <button type="button" class="text-button" id="authSwitch">
+                    Create an account
+                </button>
+            </p>
+
+            <p class="form-message" id="authMessage" role="status"></p>
+        </div>
+    </section>
+
+    <!-- MAIN APPLICATION -->
+    <div class="app-container" id="app" hidden>
+
         <aside class="sidebar">
-
-            <h2 class="logo">StudySyn<span>.</span></h2>
+            <div class="brand">StudySyn<span>.</span></div>
 
             <p class="menu-heading">MENU</p>
 
-            <nav>
-                <a href="#" class="nav-link active"
-                   data-page="dashboard">Dashboard</a>
-
-                <a href="#" class="nav-link"
-                   data-page="tasks">My Tasks</a>
-
-                <a href="#" class="nav-link"
-                   data-page="subjects">Subjects</a>
-
-                <a href="#" class="nav-link"
-                   data-page="schedule">Study Schedule</a>
-
-                <a href="#" class="nav-link"
-                   data-page="focus">Focus Room</a>
-
-                <a href="#" class="nav-link"
-                   data-page="exams">Exam Countdown</a>
-
-                <a href="#" class="nav-link"
-                   data-page="progress">Progress Tracker</a>
-
-                <a href="#" class="nav-link"
-                   data-page="goals">My Goals</a>
+            <nav id="mainNav">
+                <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+                <a href="#" class="nav-link" data-page="tasks">My Tasks</a>
+                <a href="#" class="nav-link" data-page="subjects">Subjects</a>
+                <a href="#" class="nav-link" data-page="schedule">Study Schedule</a>
+                <a href="#" class="nav-link" data-page="focus">Focus Room</a>
+                <a href="#" class="nav-link" data-page="exams">Exam Countdown</a>
+                <a href="#" class="nav-link" data-page="progress">Progress Tracker</a>
+                <a href="#" class="nav-link" data-page="goals">My Goals</a>
             </nav>
 
             <div class="sidebar-footer">
                 <p>Study smart. Stay consistent.</p>
+                <button id="signOutButton" class="signout-btn" type="button">
+                    Sign out
+                </button>
             </div>
-
         </aside>
 
-
-        <!-- MAIN CONTENT -->
         <main class="main-content">
 
             <header class="topbar">
                 <div>
                     <p class="greeting">YOUR PERSONAL STUDY SPACE</p>
-                    <h1>Dashboard</h1>
+                    <h1 id="topbarTitle">Dashboard</h1>
                 </div>
 
                 <div class="profile">
-                    <span>Student</span>
+                    <span class="avatar" id="profileInitial">S</span>
+                    <span id="profileName">Student</span>
                 </div>
             </header>
 
+            <!-- DASHBOARD -->
+            <section class="page active" id="dashboard">
 
-            <!-- DASHBOARD PAGE -->
-            
-<section class="page active" id="dashboard">
-
-    <!-- WELCOME SECTION -->
-    <div class="welcome-card">
-        <div>
-            <p class="welcome-label">WELCOME BACK!</p>
-            <h2>Make today count.</h2>
-            <p>Your goals, your pace, your progress.</p>
-            <p id="currentDate" class="current-date"></p>
-        </div>
-    </div>
-
-
-    <!-- STATISTICS -->
-    <div class="stats-grid">
-
-        <div class="stat-card">
-            <p>Total Tasks</p>
-            <h2 id="totalTasks">0</h2>
-            <span>Tasks in your planner</span>
-        </div>
-
-        <div class="stat-card">
-            <p>Completed Tasks</p>
-            <h2 id="completedTasks">0</h2>
-            <span>Tasks successfully finished</span>
-        </div>
-
-        <div class="stat-card">
-            <p>Study Hours</p>
-            <h2 id="studyHours">0h</h2>
-            <span>Total focus time</span>
-        </div>
-
-        <div class="stat-card">
-            <p>Active Subjects</p>
-            <h2 id="activeSubjects">0</h2>
-            <span>Subjects you're learning</span>
-        </div>
-
-    </div>
-
-
-    <!-- MAIN DASHBOARD GRID -->
-    <div class="dashboard-grid">
-
-        <!-- TODAY'S TASKS -->
-        <div class="content-card tasks-card">
-
-            <div class="card-heading">
-                <div>
-                    <h3>Today's Tasks</h3>
-                    <p>Your daily study checklist</p>
+                <div class="welcome-card">
+                    <p class="welcome-label">WELCOME BACK!</p>
+                    <h2>Make today count.</h2>
+                    <p>Your goals, your pace, your progress.</p>
+                    <p id="currentDate" class="current-date"></p>
                 </div>
 
-                <a href="#" class="view-link"
-                   data-page="tasks">View all</a>
-            </div>
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <p>Total Tasks</p>
+                        <h2 id="totalTasks">0</h2>
+                        <span>Tasks in your planner</span>
+                    </article>
 
-            <div id="todayTaskList"></div>
+                    <article class="stat-card">
+                        <p>Completed Tasks</p>
+                        <h2 id="completedTasks">0</h2>
+                        <span>Tasks successfully finished</span>
+                    </article>
 
-        </div>
+                    <article class="stat-card">
+                        <p>Focus Hours</p>
+                        <h2 id="studyHours">0h</h2>
+                        <span>Time spent focusing</span>
+                    </article>
 
-
-        <!-- DAILY PROGRESS -->
-        <div class="content-card daily-progress">
-
-            <h3>Daily Progress</h3>
-            <p>Keep moving towards your goals.</p>
-
-            <div class="progress-circle"
-                 id="progressCircle">
-
-                <div class="circle-inner">
-                    <h2 id="progressPercentage">0%</h2>
-                    <span>Completed</span>
+                    <article class="stat-card">
+                        <p>Active Subjects</p>
+                        <h2 id="activeSubjects">0</h2>
+                        <span>Subjects you're learning</span>
+                    </article>
                 </div>
 
-            </div>
+                <div class="dashboard-grid">
 
-            <p id="progressMessage" class="progress-message">
-                Let's get started!
-            </p>
+                    <article class="content-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Today's Tasks</h3>
+                                <p>Your daily study checklist</p>
+                            </div>
+                            <a href="#" class="view-link" data-page="tasks">View all</a>
+                        </div>
+                        <div id="todayTaskList" class="stack-list"></div>
+                    </article>
 
-        </div>
+                    <article class="content-card daily-progress">
+                        <h3>Daily Progress</h3>
+                        <p>Today's completed tasks</p>
 
+                        <div class="progress-circle" id="progressCircle">
+                            <div class="circle-inner">
+                                <h2 id="progressPercentage">0%</h2>
+                                <span>Completed</span>
+                            </div>
+                        </div>
 
-        <!-- UPCOMING DEADLINES -->
-        <div class="content-card deadlines-card">
+                        <p id="progressMessage" class="progress-message">
+                            Let's get started!
+                        </p>
+                    </article>
 
-            <div class="card-heading">
-                <div>
-                    <h3>Upcoming Deadlines</h3>
-                    <p>Don't miss your important tasks</p>
+                    <article class="content-card">
+                        <h3>Upcoming Deadlines</h3>
+                        <p>Don't miss important tasks</p>
+                        <div id="deadlineList" class="stack-list"></div>
+                    </article>
+
+                    <article class="content-card">
+                        <h3>Weekly Focus Activity</h3>
+                        <p>Your saved focus sessions</p>
+                        <div id="weeklyChart" class="weekly-chart"></div>
+                    </article>
+
                 </div>
-            </div>
-
-            <div id="deadlineList"></div>
-
-        </div>
-
-
-        <!-- WEEKLY STUDY ACTIVITY -->
-        <div class="content-card weekly-card">
-
-            <h3>Weekly Study Activity</h3>
-            <p>Your study hours throughout the week</p>
-
-            <div class="weekly-chart" id="weeklyChart"></div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- MY TASKS PAGE -->
-
-<!-- MY TASKS PAGE -->
-<section class="page" id="tasks">
-
-    <div class="page-heading">
-        <p class="welcome-label">STAY ORGANised</p>
-        <h2>My Tasks</h2>
-        <p>Plan your work and complete your study goals.</p>
-    </div>
-
-    <!-- ADD TASK FORM -->
-    <div class="content-card task-form-card">
-
-        <h3>Add a New Task</h3>
-        <p>Enter the details of your study activity.</p>
-
-        <form id="taskForm">
-
-            <div class="form-group">
-                <label for="taskTitle">Task Name</label>
-                <input
-                    type="text"
-                    id="taskTitle"
-                    placeholder="Example: Complete Python assignment"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="taskSubject">Subject</label>
-                <input
-                    type="text"
-                    id="taskSubject"
-                    placeholder="Example: Python Programming"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="taskDate">Due Date</label>
-                <input
-                    type="date"
-                    id="taskDate"
-                    required
-                >
-            </div>
-
-            <button type="submit" class="primary-btn">
-                Add Task
-            </button>
-
-        </form>
-
-    </div>
-
-    <!-- TASK LIST -->
-    <div class="content-card task-list-card">
-
-        <div class="card-heading">
-            <div>
-                <h3>Your Study Tasks</h3>
-                <p>All your planned activities in one place.</p>
-            </div>
-        </div>
-
-        <div id="taskList">
-            <p>No tasks added yet. Start by creating your first task!</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- SUBJECTS PAGE -->
-
-<!-- SUBJECTS PAGE -->
-<section class="page" id="subjects">
-
-    <div class="page-heading">
-        <p class="welcome-label">ORGANISE YOUR LEARNING</p>
-        <h2>My Subjects</h2>
-        <p>Manage your subjects and track your learning progress.</p>
-    </div>
-
-    <!-- ADD SUBJECT FORM -->
-    <div class="content-card">
-        <h3 id="subjectFormHeading">Add a New Subject</h3>
-
-        <form id="subjectForm">
-
-            <div class="form-group">
-                <label for="subjectName">Subject Name</label>
-                <input
-                    type="text"
-                    id="subjectName"
-                    placeholder="Example: Computer Networks"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="subjectDescription">Description</label>
-                <input
-                    type="text"
-                    id="subjectDescription"
-                    placeholder="Example: Networking fundamentals"
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="subjectProgress">Current Progress (%)</label>
-                <input
-                    type="number"
-                    id="subjectProgress"
-                    min="0"
-                    max="100"
-                    value="0"
-                    required
-                >
-            </div>
-
-            <button type="submit" class="primary-btn" id="subjectSubmitButton">
-                Add Subject
-            </button>
-
-        </form>
-    </div>
-
-    <!-- SUBJECT CARDS -->
-    <div class="content-card">
-        <div class="card-heading">
-            <div>
-                <h3>Your Subjects</h3>
-                <p>Track your progress subject by subject.</p>
-            </div>
-        </div>
-
-        <div id="subjectList" class="subject-grid">
-            <p>No subjects added yet.</p>
-        </div>
-    </div>
-
-</section>
-
-
-<!-- STUDY SCHEDULE PAGE -->
-
-<!-- STUDY SCHEDULE PAGE -->
-<section class="page" id="schedule">
-
-    <div class="page-heading">
-        <p class="welcome-label">PLAN YOUR TIME</p>
-        <h2>Study Schedule</h2>
-        <p>Organise your study sessions and stay consistent.</p>
-    </div>
-
-    <!-- ADD STUDY SESSION -->
-    <div class="content-card">
-
-        <h3>Add a Study Session</h3>
-        <p>Plan what you want to study and when.</p>
-
-        <form id="scheduleForm">
-
-            <div class="form-group">
-                <label for="scheduleSubject">Select Subject</label>
-                <select id="scheduleSubject" required>
-                    <option value="">Choose a subject</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="scheduleTopic">Study Topic</label>
-                <input
-                    type="text"
-                    id="scheduleTopic"
-                    placeholder="Example: JavaScript functions"
-                    required
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="scheduleDate">Date</label>
-                <input type="date" id="scheduleDate" required>
-            </div>
-
-            <div class="form-group">
-                <label for="scheduleStart">Start Time</label>
-                <input type="time" id="scheduleStart" required>
-            </div>
-
-            <div class="form-group">
-                <label for="scheduleEnd">End Time</label>
-                <input type="time" id="scheduleEnd" required>
-            </div>
-
-            <button type="submit" class="primary-btn">
-                Add to Schedule
-            </button>
-
-        </form>
-
-    </div>
-
-    <!-- SCHEDULE LIST -->
-    <div class="content-card">
-
-        <div class="card-heading">
-            <div>
-                <h3>My Study Sessions</h3>
-                <p>Your planned study activities.</p>
-            </div>
-        </div>
-
-        <div id="scheduleList">
-            <p>No study sessions planned yet.</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- FOCUS ROOM PAGE -->
-<section class="page" id="focus">
-    <h2>Focus Room</h2>
-    <p>Stay focused and track your study time.</p>
-</section>
-
-<!-- EXAM COUNTDOWN PAGE -->
-<section class="page" id="exams">
-    <h2>Exam Countdown</h2>
-    <p>Keep track of your upcoming examinations.</p>
-</section>
-
-<!-- PROGRESS TRACKER PAGE -->
-<section class="page" id="progress">
-    <h2>Progress Tracker</h2>
-    <p>Monitor your academic progress.</p>
-</section>
-
-<!-- MY GOALS PAGE -->
-<section class="page" id="goals">
-    <h2>My Goals</h2>
-    <p>Set goals and track your achievements.</p>
-</section>
-
-
+            </section>
+
+            <!-- MY TASKS -->
+            <section class="page" id="tasks">
+
+                <div class="page-heading">
+                    <p class="welcome-label">STAY ORGANIZED</p>
+                    <h2>My Tasks</h2>
+                    <p>Plan your work and complete your study goals.</p>
+                </div>
+
+                <article class="content-card">
+                    <h3 id="taskFormHeading">Add a New Task</h3>
+
+                    <form id="taskForm" class="form-grid">
+                        <div class="form-group">
+                            <label for="taskTitle">Task Name</label>
+                            <input id="taskTitle" required maxlength="150"
+                                   placeholder="Complete Python assignment">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskSubject">Subject</label>
+                            <input id="taskSubject" required maxlength="100"
+                                   placeholder="Python Programming">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskDate">Due Date</label>
+                            <input id="taskDate" type="date" required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="primary-btn" type="submit"
+                                    id="taskSubmitButton">Add Task</button>
+                            <button class="secondary-btn" type="button"
+                                    id="taskCancelEdit" hidden>Cancel edit</button>
+                        </div>
+                    </form>
+                </article>
+
+                <article class="content-card">
+                    <h3>Your Study Tasks</h3>
+                    <div id="taskList" class="stack-list"></div>
+                </article>
+            </section>
+
+            <!-- SUBJECTS -->
+            <section class="page" id="subjects">
+
+                <div class="page-heading">
+                    <p class="welcome-label">ORGANISE YOUR LEARNING</p>
+                    <h2>My Subjects</h2>
+                    <p>Manage your subjects and track your learning progress.</p>
+                </div>
+
+                <article class="content-card">
+                    <h3 id="subjectFormHeading">Add a New Subject</h3>
+
+                    <form id="subjectForm" class="form-grid">
+                        <div class="form-group">
+                            <label for="subjectName">Subject Name</label>
+                            <input id="subjectName" required maxlength="100"
+                                   placeholder="Computer Networks">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subjectDescription">Description</label>
+                            <input id="subjectDescription" maxlength="250"
+                                   placeholder="Networking fundamentals">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subjectProgress">Current Progress (%)</label>
+                            <input id="subjectProgress" type="number"
+                                   min="0" max="100" value="0" required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="primary-btn" id="subjectSubmitButton"
+                                    type="submit">Add Subject</button>
+                            <button class="secondary-btn" id="subjectCancelEdit"
+                                    type="button" hidden>Cancel edit</button>
+                        </div>
+                    </form>
+                </article>
+
+                <article class="content-card">
+                    <h3>Your Subjects</h3>
+                    <div id="subjectList" class="subject-grid"></div>
+                </article>
+            </section>
+
+            <!-- STUDY SCHEDULE -->
+            <section class="page" id="schedule">
+
+                <div class="page-heading">
+                    <p class="welcome-label">PLAN YOUR TIME</p>
+                    <h2>Study Schedule</h2>
+                    <p>Organise your study sessions and stay consistent.</p>
+                </div>
+
+                <article class="content-card">
+                    <h3 id="scheduleFormHeading">Add a Study Session</h3>
+
+                    <form id="scheduleForm" class="form-grid">
+                        <div class="form-group">
+                            <label for="scheduleSubject">Select Subject</label>
+                            <select id="scheduleSubject" required>
+                                <option value="">Choose a subject</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="scheduleTopic">Study Topic</label>
+                            <input id="scheduleTopic" required maxlength="150"
+                                   placeholder="JavaScript functions">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="scheduleDate">Date</label>
+                            <input id="scheduleDate" type="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="scheduleStart">Start Time</label>
+                            <input id="scheduleStart" type="time" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="scheduleEnd">End Time</label>
+                            <input id="scheduleEnd" type="time" required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="primary-btn" type="submit"
+                                    id="scheduleSubmitButton">Add to Schedule</button>
+                            <button class="secondary-btn" id="scheduleCancelEdit"
+                                    type="button" hidden>Cancel edit</button>
+                        </div>
+                    </form>
+                </article>
+
+                <article class="content-card">
+                    <h3>My Study Sessions</h3>
+                    <div id="scheduleList" class="stack-list"></div>
+                </article>
+            </section>
+
+            <!-- FOCUS ROOM -->
+            <section class="page" id="focus">
+
+                <div class="page-heading">
+                    <p class="welcome-label">DEEP WORK</p>
+                    <h2>Focus Room</h2>
+                    <p>Work in focused intervals and take mindful breaks.</p>
+                </div>
+
+                <article class="content-card focus-card">
+
+                    <div class="timer-mode">
+                        <button class="mode-btn active" data-minutes="25"
+                                data-mode="Focus">Focus · 25 min</button>
+                        <button class="mode-btn" data-minutes="5"
+                                data-mode="Short break">Short break · 5 min</button>
+                        <button class="mode-btn" data-minutes="15"
+                                data-mode="Long break">Long break · 15 min</button>
+                    </div>
+
+                    <p id="timerModeLabel" class="eyebrow">FOCUS SESSION</p>
+                    <div class="timer-display" id="timerDisplay">25:00</div>
+                    <p class="muted">Stay present. One task at a time.</p>
+
+                    <div class="timer-actions">
+                        <button class="primary-btn" id="timerStart" type="button">
+                            Start
+                        </button>
+                        <button class="secondary-btn" id="timerReset" type="button">
+                            Reset
+                        </button>
+                    </div>
+
+                    <div class="form-group focus-subject">
+                        <label for="focusSubject">What are you working on?</label>
+                        <input id="focusSubject" maxlength="100"
+                               placeholder="e.g. Data Structures">
+                    </div>
+                </article>
+
+                <article class="content-card">
+                    <h3>Recent Focus Sessions</h3>
+                    <div id="focusHistory" class="stack-list"></div>
+                </article>
+            </section>
+
+            <!-- EXAM COUNTDOWN -->
+            <section class="page" id="exams">
+
+                <div class="page-heading">
+                    <p class="welcome-label">BE READY</p>
+                    <h2>Exam Countdown</h2>
+                    <p>Keep track of important examination dates.</p>
+                </div>
+
+                <article class="content-card">
+                    <h3 id="examFormHeading">Add an Exam</h3>
+
+                    <form id="examForm" class="form-grid">
+                        <div class="form-group">
+                            <label for="examName">Exam Name</label>
+                            <input id="examName" required maxlength="120"
+                                   placeholder="Semester Examination">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="examSubject">Subject</label>
+                            <input id="examSubject" required maxlength="100"
+                                   placeholder="Operating Systems">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="examDate">Exam Date</label>
+                            <input id="examDate" type="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="examNotes">Notes (optional)</label>
+                            <input id="examNotes" maxlength="250"
+                                   placeholder="Syllabus or reminders">
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="primary-btn" id="examSubmitButton"
+                                    type="submit">Add Exam</button>
+                            <button class="secondary-btn" id="examCancelEdit"
+                                    type="button" hidden>Cancel edit</button>
+                        </div>
+                    </form>
+                </article>
+
+                <article class="content-card">
+                    <h3>Upcoming Exams</h3>
+                    <div id="examList" class="exam-grid"></div>
+                </article>
+            </section>
+
+            <!-- PROGRESS TRACKER -->
+            <section class="page" id="progress">
+
+                <div class="page-heading">
+                    <p class="welcome-label">YOUR CONSISTENCY</p>
+                    <h2>Progress Tracker</h2>
+                    <p>Your progress is calculated from your saved StudySyn activity.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <p>Task Completion</p>
+                        <h2 id="progressTaskRate">0%</h2>
+                        <span>Of all tasks completed</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Total Focus Time</p>
+                        <h2 id="progressFocusHours">0h</h2>
+                        <span>Completed focus sessions</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Focus Sessions</p>
+                        <h2 id="progressSessionCount">0</h2>
+                        <span>Completed sessions</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <p>Goals Completed</p>
+                        <h2 id="progressGoalCount">0</h2>
+                        <span>Goals achieved</span>
+                    </article>
+                </div>
+
+                <article class="content-card">
+                    <h3>Subject Progress</h3>
+                    <div id="subjectProgressList" class="stack-list"></div>
+                </article>
+            </section>
+
+            <!-- MY GOALS -->
+            <section class="page" id="goals">
+
+                <div class="page-heading">
+                    <p class="welcome-label">SMALL STEPS, BIG RESULTS</p>
+                    <h2>My Goals</h2>
+                    <p>Set meaningful study goals and track your progress.</p>
+                </div>
+
+                <article class="content-card">
+                    <h3 id="goalFormHeading">Create a Goal</h3>
+
+                    <form id="goalForm" class="form-grid">
+                        <div class="form-group">
+                            <label for="goalTitle">Goal</label>
+                            <input id="goalTitle" required maxlength="150"
+                                   placeholder="Complete Unit 3 in Data Structures">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="goalDescription">Description</label>
+                            <input id="goalDescription" maxlength="250"
+                                   placeholder="What will success look like?">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="goalDate">Target Date</label>
+                            <input id="goalDate" type="date">
+                        </div>
+
+                        <div class="form-actions">
+                            <button class="primary-btn" id="goalSubmitButton"
+                                    type="submit">Add Goal</button>
+                            <button class="secondary-btn" id="goalCancelEdit"
+                                    type="button" hidden>Cancel edit</button>
+                        </div>
+                    </form>
+                </article>
+
+                <article class="content-card">
+                    <h3>Your Goals</h3>
+                    <div id="goalList" class="stack-list"></div>
+                </article>
+            </section>
+
+            <p class="app-message" id="appMessage" role="status"></p>
 
         </main>
-
     </div>
 
-    <!-- Supabase JavaScript library -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<!-- StudySyn Supabase connection -->
-<script src="js/supabase.js"></script>
-
-<!-- Existing StudySyn functionality -->
-<script src="script.js"></script>
+    <!-- LOAD SUPABASE BEFORE THE APPLICATION -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
