@@ -105,7 +105,10 @@ function updateStatistics() {
     }
 
     if (activeSubjectsElement) {
-        activeSubjectsElement.textContent = subjects.length;
+        activeSubjectsElement.textContent =
+    typeof studySubjects !== "undefined"
+        ? studySubjects.length
+        : subjects.length;
     }
 
 
@@ -769,6 +772,432 @@ if (taskForm) {
 
 }
 
+// ===================================
+// 10. SUBJECTS - ADD, EDIT, DELETE
+// ===================================
+
+let studySubjects = [];
+
+try {
+    studySubjects =
+        JSON.parse(localStorage.getItem("studysynSubjects")) || [];
+} catch (error) {
+    studySubjects = [];
+}
+
+function saveSubjects() {
+    localStorage.setItem(
+        "studysynSubjects",
+        JSON.stringify(studySubjects)
+    );
+}
+
+
+// DISPLAY SUBJECTS
+
+function displaySubjects() {
+
+    const subjectList = document.getElementById("subjectList");
+
+    if (!subjectList) return;
+
+    subjectList.innerHTML = "";
+
+    if (studySubjects.length === 0) {
+        subjectList.innerHTML = "<p>No subjects added yet.</p>";
+        updateSubjectDropdown();
+        return;
+    }
+
+    studySubjects.forEach(function(subject) {
+
+        const card = document.createElement("div");
+        card.className = "subject-card";
+
+        const name = document.createElement("h3");
+        name.textContent = subject.name;
+
+        const description = document.createElement("p");
+        description.textContent =
+            subject.description || "No description added.";
+
+        const progressText = document.createElement("p");
+        progressText.className = "subject-progress-text";
+        progressText.textContent = subject.progress + "% completed";
+
+        const track = document.createElement("div");
+        track.className = "subject-progress-track";
+
+        const fill = document.createElement("div");
+        fill.className = "subject-progress-fill";
+        fill.style.width = subject.progress + "%";
+
+        track.appendChild(fill);
+
+        const actions = document.createElement("div");
+        actions.className = "subject-actions";
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "edit-btn";
+        editButton.textContent = "Edit";
+
+        editButton.addEventListener("click", function() {
+
+            document.getElementById("subjectName").value = subject.name;
+            document.getElementById("subjectDescription").value =
+                subject.description;
+            document.getElementById("subjectProgress").value =
+                subject.progress;
+
+            document.getElementById("subjectForm").dataset.editingId =
+                String(subject.id);
+
+            document.getElementById("subjectFormHeading").textContent =
+                "Edit Subject";
+
+            document.getElementById("subjectSubmitButton").textContent =
+                "Update Subject";
+
+            showPage("subjects");
+
+            document.getElementById("subjectName").focus();
+        });
+
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-btn";
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", function() {
+
+            if (!confirm("Delete this subject?")) return;
+
+            studySubjects = studySubjects.filter(function(item) {
+                return item.id !== subject.id;
+            });
+
+            // Remove sessions belonging to this subject too
+            studySessions = studySessions.filter(function(session) {
+                return session.subject !== subject.name;
+            });
+
+            saveSubjects();
+            saveSessions();
+            displaySubjects();
+            displaySchedule();
+            updateStatistics();
+
+        });
+
+        actions.append(editButton, deleteButton);
+
+        card.append(
+            name,
+            description,
+            progressText,
+            track,
+            actions
+        );
+
+        subjectList.appendChild(card);
+
+    });
+
+    updateSubjectDropdown();
+}
+
+
+// ADD OR UPDATE SUBJECT
+
+const subjectForm = document.getElementById("subjectForm");
+
+if (subjectForm) {
+
+    subjectForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("subjectName").value.trim();
+
+        const description =
+            document.getElementById("subjectDescription").value.trim();
+
+        const progress = Number(
+            document.getElementById("subjectProgress").value
+        );
+
+        if (!name || !Number.isFinite(progress) ||
+            progress < 0 || progress > 100) {
+            alert("Enter a subject name and progress from 0 to 100.");
+            return;
+        }
+
+        const editingId = subjectForm.dataset.editingId;
+
+        const duplicate = studySubjects.some(function(subject) {
+            return subject.name.toLowerCase() === name.toLowerCase() &&
+                String(subject.id) !== editingId;
+        });
+
+        if (duplicate) {
+            alert("This subject already exists.");
+            return;
+        }
+
+        if (editingId) {
+
+            const subject = studySubjects.find(function(item) {
+                return String(item.id) === editingId;
+            });
+
+            if (subject) {
+                const oldName = subject.name;
+
+                subject.name = name;
+                subject.description = description;
+                subject.progress = progress;
+
+                // Keep existing schedule sessions linked to renamed subject
+                studySessions.forEach(function(session) {
+                    if (session.subject === oldName) {
+                        session.subject = name;
+                    }
+                });
+
+                saveSessions();
+            }
+
+            delete subjectForm.dataset.editingId;
+
+        } else {
+
+            studySubjects.push({
+                id: Date.now(),
+                name: name,
+                description: description,
+                progress: progress
+            });
+
+        }
+
+        saveSubjects();
+
+        subjectForm.reset();
+
+        document.getElementById("subjectFormHeading").textContent =
+            "Add a New Subject";
+
+        document.getElementById("subjectSubmitButton").textContent =
+            "Add Subject";
+
+        document.getElementById("subjectProgress").value = 0;
+
+        displaySubjects();
+        displaySchedule();
+        updateStatistics();
+
+        alert(editingId ? "Subject updated!" : "Subject added!");
+
+    });
+
+}
+
+
+// ===================================
+// 11. STUDY SCHEDULE
+// ===================================
+
+let studySessions = [];
+
+try {
+    studySessions =
+        JSON.parse(localStorage.getItem("studysynSessions")) || [];
+} catch (error) {
+    studySessions = [];
+}
+
+function saveSessions() {
+    localStorage.setItem(
+        "studysynSessions",
+        JSON.stringify(studySessions)
+    );
+}
+
+
+// FILL SUBJECT DROPDOWN
+
+function updateSubjectDropdown() {
+
+    const dropdown = document.getElementById("scheduleSubject");
+
+    if (!dropdown) return;
+
+    const previousValue = dropdown.value;
+
+    dropdown.innerHTML = '<option value="">Choose a subject</option>';
+
+    studySubjects.forEach(function(subject) {
+
+        const option = document.createElement("option");
+
+        option.value = subject.name;
+        option.textContent = subject.name;
+
+        dropdown.appendChild(option);
+
+    });
+
+    if (studySubjects.some(subject => subject.name === previousValue)) {
+        dropdown.value = previousValue;
+    }
+
+}
+
+
+// DISPLAY SCHEDULE
+
+function displaySchedule() {
+
+    const scheduleList = document.getElementById("scheduleList");
+
+    if (!scheduleList) return;
+
+    scheduleList.innerHTML = "";
+
+    if (studySessions.length === 0) {
+        scheduleList.innerHTML =
+            "<p>No study sessions planned yet.</p>";
+        return;
+    }
+
+    const sortedSessions = [...studySessions].sort(function(a, b) {
+        return (a.date + a.startTime).localeCompare(
+            b.date + b.startTime
+        );
+    });
+
+    sortedSessions.forEach(function(session) {
+
+        const item = document.createElement("div");
+        item.className = "schedule-item";
+
+        const details = document.createElement("div");
+
+        const heading = document.createElement("h4");
+        heading.textContent = session.topic;
+
+        const subject = document.createElement("p");
+        subject.textContent = "Subject: " + session.subject;
+
+        const date = document.createElement("p");
+        date.textContent = "Date: " + session.date;
+
+        const time = document.createElement("p");
+        time.className = "schedule-time";
+        time.textContent =
+            session.startTime + " - " + session.endTime;
+
+        details.append(heading, subject, date, time);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-btn";
+        deleteButton.textContent = "Delete";
+
+        deleteButton.addEventListener("click", function() {
+
+            if (!confirm("Delete this study session?")) return;
+
+            studySessions = studySessions.filter(function(existing) {
+                return existing.id !== session.id;
+            });
+
+            saveSessions();
+            displaySchedule();
+
+        });
+
+        item.append(details, deleteButton);
+
+        scheduleList.appendChild(item);
+
+    });
+
+}
+
+
+// ADD STUDY SESSION
+
+const scheduleForm = document.getElementById("scheduleForm");
+
+if (scheduleForm) {
+
+    scheduleForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const subject =
+            document.getElementById("scheduleSubject").value;
+
+        const topic =
+            document.getElementById("scheduleTopic").value.trim();
+
+        const date =
+            document.getElementById("scheduleDate").value;
+
+        const startTime =
+            document.getElementById("scheduleStart").value;
+
+        const endTime =
+            document.getElementById("scheduleEnd").value;
+
+
+        if (!subject || !topic || !date || !startTime || !endTime) {
+            alert("Please complete all schedule details.");
+            return;
+        }
+
+        if (endTime <= startTime) {
+            alert("End time must be later than start time.");
+            return;
+        }
+
+
+        const newSession = {
+            id: Date.now(),
+            subject: subject,
+            topic: topic,
+            date: date,
+            startTime: startTime,
+            endTime: endTime
+        };
+
+        studySessions.push(newSession);
+
+        saveSessions();
+
+        scheduleForm.reset();
+
+        displaySchedule();
+
+        alert("Study session added successfully!");
+
+    });
+
+}
+
+
+// ===================================
+// 12. INITIALIZE NEW FEATURES
+// ===================================
+
+function initializeNewFeatures() {
+    displaySubjects();
+    displaySchedule();
+}
+
 
 // ===================================
 // 10. INITIALIZE STUDYSYN
@@ -792,3 +1221,4 @@ function initializeDashboard() {
 // START APPLICATION
 
 initializeDashboard();
+initializeNewFeatures();
