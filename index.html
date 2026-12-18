@@ -338,10 +338,82 @@
 
 
 <!-- STUDY SCHEDULE PAGE -->
+
+<!-- STUDY SCHEDULE PAGE -->
 <section class="page" id="schedule">
-    <h2>Study Schedule</h2>
-    <p>Plan your study sessions.</p>
+
+    <div class="page-heading">
+        <p class="welcome-label">PLAN YOUR TIME</p>
+        <h2>Study Schedule</h2>
+        <p>Organise your study sessions and stay consistent.</p>
+    </div>
+
+    <!-- ADD STUDY SESSION -->
+    <div class="content-card">
+
+        <h3>Add a Study Session</h3>
+        <p>Plan what you want to study and when.</p>
+
+        <form id="scheduleForm">
+
+            <div class="form-group">
+                <label for="scheduleSubject">Select Subject</label>
+                <select id="scheduleSubject" required>
+                    <option value="">Choose a subject</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="scheduleTopic">Study Topic</label>
+                <input
+                    type="text"
+                    id="scheduleTopic"
+                    placeholder="Example: JavaScript functions"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="scheduleDate">Date</label>
+                <input type="date" id="scheduleDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="scheduleStart">Start Time</label>
+                <input type="time" id="scheduleStart" required>
+            </div>
+
+            <div class="form-group">
+                <label for="scheduleEnd">End Time</label>
+                <input type="time" id="scheduleEnd" required>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Add to Schedule
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- SCHEDULE LIST -->
+    <div class="content-card">
+
+        <div class="card-heading">
+            <div>
+                <h3>My Study Sessions</h3>
+                <p>Your planned study activities.</p>
+            </div>
+        </div>
+
+        <div id="scheduleList">
+            <p>No study sessions planned yet.</p>
+        </div>
+
+    </div>
+
 </section>
+
 
 <!-- FOCUS ROOM PAGE -->
 <section class="page" id="focus">
