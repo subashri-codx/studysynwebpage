@@ -199,18 +199,16 @@ $("authForm").addEventListener("submit", async (event) => {
 
         if (mode === "signup") {
 
-            const { data, error } =
-                await supabaseClient.auth.signUp({
-
-                    email,
-                    password,
-
-                    options: {
-                        data: {
-                            full_name: $("authName").value.trim()
-                        }
-                    }
-                });
+           const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+        data: {
+            full_name: name
+        },
+        emailRedirectTo: "http://127.0.0.1:5500"
+    }
+});
 
             if (error) throw error;
 
