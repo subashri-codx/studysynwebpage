@@ -266,10 +266,76 @@
 
 
 <!-- SUBJECTS PAGE -->
+
+<!-- SUBJECTS PAGE -->
 <section class="page" id="subjects">
-    <h2>My Subjects</h2>
-    <p>Manage all your learning subjects.</p>
+
+    <div class="page-heading">
+        <p class="welcome-label">ORGANISE YOUR LEARNING</p>
+        <h2>My Subjects</h2>
+        <p>Manage your subjects and track your learning progress.</p>
+    </div>
+
+    <!-- ADD SUBJECT FORM -->
+    <div class="content-card">
+        <h3 id="subjectFormHeading">Add a New Subject</h3>
+
+        <form id="subjectForm">
+
+            <div class="form-group">
+                <label for="subjectName">Subject Name</label>
+                <input
+                    type="text"
+                    id="subjectName"
+                    placeholder="Example: Computer Networks"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="subjectDescription">Description</label>
+                <input
+                    type="text"
+                    id="subjectDescription"
+                    placeholder="Example: Networking fundamentals"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="subjectProgress">Current Progress (%)</label>
+                <input
+                    type="number"
+                    id="subjectProgress"
+                    min="0"
+                    max="100"
+                    value="0"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="primary-btn" id="subjectSubmitButton">
+                Add Subject
+            </button>
+
+        </form>
+    </div>
+
+    <!-- SUBJECT CARDS -->
+    <div class="content-card">
+        <div class="card-heading">
+            <div>
+                <h3>Your Subjects</h3>
+                <p>Track your progress subject by subject.</p>
+            </div>
+        </div>
+
+        <div id="subjectList" class="subject-grid">
+            <p>No subjects added yet.</p>
+        </div>
+    </div>
+
 </section>
+
 
 <!-- STUDY SCHEDULE PAGE -->
 <section class="page" id="schedule">
