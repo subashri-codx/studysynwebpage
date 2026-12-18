@@ -1212,3 +1212,76 @@ button:disabled {
         width: 100%;
     }
 }
+
+/* FIX: Respect HTML hidden attributes */
+[hidden] {
+    display: none !important;
+}
+
+/* Login screen */
+.auth-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Login form styling */
+.auth-card .brand {
+    font-size: 27px;
+    font-weight: 800;
+    color: #29243A;
+}
+
+.auth-card .brand span {
+    color: #9274D8;
+}
+
+.auth-card .eyebrow {
+    color: #9274D8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.auth-card .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.auth-card .form-group[hidden] {
+    display: none !important;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #E9E3F1;
+    border-radius: 10px;
+}
+
+.auth-switch {
+    margin-top: 18px;
+    color: #777187;
+    font-size: 13px;
+}
+
+.text-button {
+    border: none;
+    background: transparent;
+    color: #7658BD;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.signout-btn {
+    background: transparent;
+    border: none;
+    color: #D96F82;
+    padding: 10px 0;
+}
